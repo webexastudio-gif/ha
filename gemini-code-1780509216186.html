@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBEXA | Sites Internet pour Artisans &amp; Commerçants</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cobalt: #2563eb;
+            /* Fond noir bleuté haut de gamme */
+            --dark-gradient: linear-gradient(180deg, #030712 0%, #070a13 50%, #02040a 100%);
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--dark-gradient);
+            color: #fff; 
+            overflow-x: hidden;
+            position: relative;
+        }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+        
+        /* Texture de grain subtile sur tout le site */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.025;
+            pointer-events: none;
+            z-index: 99;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .cobalt-glow { box-shadow: 0 0 50px rgba(37, 99, 235, 0.15); }
+        
+        .text-gradient-cobalt {
+            background: linear-gradient(135deg, #ffffff 30%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Cartes vitrées plus foncées et contrastées pour détacher du fond */
+        .bg-glass {
+            background: rgba(10, 15, 30, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Halos lumineux d'ambiance (Glows de fond) */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, rgba(37, 99, 235, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(120px);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: var(--cobalt); border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="ambient-glow top-[5%] left-[-10%]" style="background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);"></div>
+    <div class="ambient-glow top-[30%] right-[-15%]" style="background: radial-gradient(circle, rgba(29, 78, 216, 0.05) 0%, transparent 70%);"></div>
+    <div class="ambient-glow bottom-[25%] left-[-5%]" style="background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 70%);"></div>
+    <div class="ambient-glow bottom-[5%] right-[10%]" style="background: radial-gradient(circle, rgba(59, 130, 246, 0.04) 0%, transparent 70%);"></div>
+
+    <header class="fixed top-0 w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center bg-[#030712]/40 backdrop-blur-md border-b border-white/5">
+        <a href="#" class="text-2xl font-bold tracking-tighter uppercase flex items-center gap-2 relative z-50">
+            WEBEXA<span class="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
+        </a>
+        <nav class="hidden md:flex gap-10 text-[10px] font-bold uppercase tracking-widest opacity-70 relative z-50">
+            <a href="#vision" class="hover:text-blue-500 transition">Notre Approche</a>
+            <a href="#strategie" class="hover:text-blue-500 transition">L'Intérêt d'un Site</a>
+            <a href="#services" class="hover:text-blue-500 transition">Pour qui ?</a>
+            <a href="#methode" class="hover:text-blue-500 transition">Notre Méthode</a>
+            <a href="#tarifs" class="hover:text-blue-500 transition">Tarifs</a>
+        </nav>
+        <a href="#contact" class="hidden sm:inline-block px-6 py-2.5 border border-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest bg-white text-black hover:bg-neutral-200 transition relative z-50">Nous Contacter</a>
+    </header>
+
+    <section class="min-h-screen flex flex-col justify-center items-center px-6 relative z-10 text-center pt-20">
+        <div data-aos="zoom-out" data-aos-duration="1500" class="max-w-5xl">
+            <span class="text-blue-500 font-bold tracking-[0.4em] uppercase text-[10px] mb-6 block">CRÉATION DE SITES POUR COMMERCES LOCAUX</span>
+            <h1 class="text-[7.5vw] md:text-[5.5vw] font-bold leading-[1.05] uppercase tracking-tighter text-gradient-cobalt mb-8">
+                Un vrai site internet <br>pour valoriser votre commerce.
+            </h1>
+            <p class="max-w-3xl mx-auto text-neutral-400 text-sm md:text-base font-light mb-12 leading-relaxed">
+                Vous êtes boucher, coiffeur, restaurateur ou artisan ? Nous réalisons votre site web vitrine de manière propre, soignée et efficace. Pas de blabla inutile : un space clair pour afficher vos horaires, vos tarifs, vos produits et permettre à vos clients du coin de vous trouver facilement.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <a href="#services" class="px-10 py-5 bg-blue-600 text-white text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-blue-700 hover:scale-105 transition-all cobalt-glow">Voir ce qu'on peut faire</a>
+                <a href="#contact" class="px-10 py-5 bg-transparent border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-white/5 transition-all">Discuter de votre projet</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="vision" class="py-32 px-6 max-w-6xl mx-auto relative z-10 border-t border-white/5">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <span class="text-blue-500 font-bold text-[10px] uppercase tracking-widest">Simple &amp; Efficace</span>
+                <h2 class="text-4xl font-bold uppercase tracking-tighter mt-2 mb-6">Un travail bien réalisé <br>qui parle à vos clients.</h2>
+                <p class="text-neutral-400 text-sm leading-relaxed mb-6 font-light">
+                    Aujourd'hui, quand quelqu'un cherche un bon restaurant, une boucherie de confiance ou un coiffeur dispo dans sa ville, le premier réflexe est de regarder sur internet. Un site propre et moderne donne immédiatement confiance.
+                </p>
+                <p class="text-neutral-400 text-sm leading-relaxed font-light">
+                    Chez <strong>WEBEXA</strong>, nous ne faisons pas de fausses promesses. Nous prenons le temps de concevoir un site internet qui vous ressemble, facile à lire sur ordinateur comme sur téléphone, pour que votre commerce se démarque naturellement.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                <div class="p-6 bg-glass rounded-2xl">
+                    <p class="text-xs uppercase font-bold tracking-wider text-blue-500">Soigné au pixel</p>
+                    <p class="text-[12px] text-neutral-400 mt-2">Un design moderne et épuré pour donner une excellente image de votre établissement.</p>
+                </div>
+                <div class="p-6 bg-glass rounded-2xl">
+                    <p class="text-xs uppercase font-bold tracking-wider text-blue-500">Navigation Fluide</p>
+                    <p class="text-[12px] text-neutral-400 mt-2">Vos clients trouvent votre menu, vos horaires ou vos tarifs en un coup d'œil.</p>
+                </div>
+                <div class="p-6 bg-glass rounded-2xl">
+                    <p class="text-xs uppercase font-bold tracking-wider text-blue-500">Visibilité Locale</p>
+                    <p class="text-[12px] text-neutral-400 mt-2">Tout est configuré proprement pour que les habitants de votre secteur vous trouvent sur Google.</p>
+                </div>
+                <div class="p-6 bg-glass rounded-2xl">
+                    <p class="text-xs uppercase font-bold tracking-wider text-blue-500">Zéro Casse-tête</p>
+                    <p class="text-[12px] text-neutral-400 mt-2">On s'occupe de la technique et de l'intégration, vous restez concentré sur votre métier.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="strategie" class="py-32 px-6 max-w-7xl mx-auto relative z-10 border-t border-white/5">
+        <div class="mb-20 text-center" data-aos="fade-up">
+            <span class="text-blue-500 font-bold uppercase tracking-widest text-[10px]">Le bon sens commercial</span>
+            <h2 class="text-4xl md:text-5xl font-bold uppercase tracking-tighter mt-3">Pourquoi avoir son propre <br><span class="text-blue-600">site internet vitrine ?</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-glass p-10 rounded-[2.5rem]" data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-xl font-bold mb-4 uppercase tracking-tight text-blue-500">Valoriser votre savoir-faire</h3>
+                <p class="text-neutral-400 text-xs leading-relaxed font-light">
+                    Que vous proposiez des pièces de viande d'exception, des coupes de cheveux tendance ou des plats faits maison, un beau site web met en valeur la qualité de vos prestations. Cela rassure les nouveaux clients sur votre sérieux et montre que vous tenez à votre image de marque.
+                </p>
+            </div>
+
+            <div class="bg-glass p-10 rounded-[2.5rem]" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="text-xl font-bold mb-4 uppercase tracking-tight text-blue-500">Faciliter la vie de vos clients</h3>
+                <p class="text-neutral-400 text-xs leading-relaxed font-light">
+                    Rien de pire pour un client que de chercher vos horaires d'ouverture ou votre carte pendant des minutes sur des réseaux sociaux mal organisés. Un site web clair centralise tout : horaires de la semaine, adresse exacte avec plan de situation, numéros d'appel directs et tarifs clairs.
+                </p>
+            </div>
+
+            <div class="bg-glass p-10 rounded-[2.5rem]" data-aos="fade-up" data-aos-delay="300">
+                <h3 class="text-xl font-bold mb-4 uppercase tracking-tight text-blue-500">Être indépendant et trouvable</h3>
+                <p class="text-neutral-400 text-xs leading-relaxed font-light">
+                    S'appuyer uniquement sur une page Facebook ou Instagram peut être limitant : tout le monde n'a pas ces applications et les algorithmes changent souvent. Un site internet vous appartient totalement, il sert de référence officielle et permanente pour tous ceux qui tapent votre activité sur Google.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-32 bg-black/30 backdrop-blur-md rounded-[4rem] mx-4 px-6 md:px-12 relative z-10 overflow-hidden border border-white/5">
+        <div class="max-w-4xl mx-auto mb-20 text-center" data-aos="fade-up">
+            <span class="text-blue-500 font-bold uppercase tracking-widest text-[10px]">Exemples d'activités</span>
+            <h2 class="text-4xl md:text-6xl font-bold uppercase tracking-tighter mt-3">Des structures adaptées <br>à chaque métier.</h2>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-glass p-8 rounded-[2rem] border-l-2 border-l-blue-600" data-aos="fade-up">
+                <div class="text-2xl mb-2">🥩</div>
+                <h4 class="text-lg font-bold uppercase mb-2">Boucheries &amp; Métiers de Bouche</h4>
+                <p class="text-neutral-400 text-xs font-light leading-relaxed">Mise en avant de vos arrivages de saison, de vos éleveurs partenaires, de vos colis de viande et intégration d'un bouton d'appel rapide pour préparer les commandes.</p>
+            </div>
+
+            <div class="bg-glass p-8 rounded-[2rem] border-l-2 border-l-blue-600" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-2xl mb-2">✂️</div>
+                <h4 class="text-lg font-bold uppercase mb-2">Salons de Coiffure &amp; Esthétique</h4>
+                <p class="text-neutral-400 text-xs font-light leading-relaxed">Affichage complet de vos grilles de tarifs (femmes, hommes, enfants), photos de votre salon et lien direct vers votre système habituel de réservation en ligne.</p>
+            </div>
+
+            <div class="bg-glass p-8 rounded-[2rem] border-l-2 border-l-blue-600" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-2xl mb-2">🍽️</div>
+                <h4 class="text-lg font-bold uppercase mb-2">Restaurants, Bars &amp; Cafés</h4>
+                <p class="text-neutral-400 text-xs font-light leading-relaxed">Présentation propre de vos menus, de vos suggestions du jour, de vos formules du midi, de vos événements et de votre numéro pour réserver une table.</p>
+            </div>
+
+            <div class="bg-glass p-8 rounded-[2rem] border-l-2 border-l-blue-600" data-aos="fade-up">
+                <div class="text-2xl mb-2">🥖</div>
+                <h4 class="text-lg font-bold uppercase mb-2">Boulangeries &amp; Pâtisseries</h4>
+                <p class="text-neutral-400 text-xs font-light leading-relaxed">Mise en avant de vos pains spéciaux, de vos pièces montées sur commande et de vos horaires d'ouverture marketing pour vos clients fidèles.</p>
+            </div>
+
+            <div class="bg-glass p-8 rounded-[2rem] border-l-2 border-l-blue-600" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-2xl mb-2">💅</div>
+                <h4 class="text-lg font-bold uppercase mb-2">Instituts de Beauté &amp; Ongleries</h4>
+                <p class="text-neutral-400 text-xs font-light leading-relaxed">Présentation de vos soins, de vos forfaits, des produits cosmétiques utilisés à l'institut et de vos coordonnées de contact pour bloquer un créneau.</p>
+            </div>
+
+            <div class="bg-glass p-8 rounded-[2rem] border-l-2 border-l-blue-600" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-2xl mb-2">🛠️</div>
+                <h4 class="text-lg font-bold uppercase mb-2">Artisans &amp; PME de services</h4>
+                <p class="text-neutral-400 text-xs font-light leading-relaxed">Parfait pour présenter vos zones d'intervention, vos types de chantiers ou dépannages, vos galeries photos de réalisations et votre formulaire de demande de devis.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="methode" class="py-32 px-6 max-w-5xl mx-auto relative z-10">
+        <div class="mb-20 text-center" data-aos="fade-up">
+            <span class="text-blue-500 font-bold uppercase tracking-widest text-[10px]">Un échange simple</span>
+            <h2 class="text-4xl font-bold uppercase tracking-tighter mt-2">Comment on s'y prend ensemble.</h2>
+        </div>
+
+        <div class="space-y-8">
+            <div class="flex flex-col md:flex-row gap-6 bg-glass p-8 rounded-3xl items-start md:items-center justify-between" data-aos="fade-up">
+                <div class="max-w-xl">
+                    <span class="text-xs text-blue-500 font-mono font-bold uppercase">Étape 01 // Envoi de modèles d'exemples</span>
+                    <h4 class="text-lg font-bold uppercase mt-1 mb-2">On vous montre des bases concrètes</h4>
+                    <p class="text-neutral-400 text-xs font-light leading-relaxed">Pour démarrer sur de bonnes bases, on commence par vous envoyer plusieurs exemples de vrais sites web correspondant à votre domaine d'activité. Cela vous permet de visualiser directement des visuels et des organisations de pages qui fonctionnent.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-6 bg-glass p-8 rounded-3xl items-start md:items-center justify-between" data-aos="fade-up">
+                <div class="max-w-xl">
+                    <span class="text-xs text-blue-500 font-mono font-bold uppercase">Étape 02 // Écoute active de vos besoins</span>
+                    <h4 class="text-lg font-bold uppercase mt-1 mb-2">On adapte selon ce que vous voulez</h4>
+                    <p class="text-neutral-400 text-xs font-light leading-relaxed">On prend le temps d'écouter vos demandes spécifiques. Vous nous dites exactement ce que vous souhaitez voir apparaître (vos textes, vos photos, vos couleurs fétiches, vos rubriques obligatoires). On ajuste l'ensemble pour que le site réponde précisément à vos attentes.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-6 bg-glass p-8 rounded-3xl items-start md:items-center justify-between" data-aos="fade-up">
+                <div class="max-w-xl">
+                    <span class="text-xs text-blue-500 font-mono font-bold uppercase">Étape 03 // Réalisation soignée</span>
+                    <h4 class="text-lg font-bold uppercase mt-1 mb-2">Un rendu final propre et professionnel</h4>
+                    <p class="text-neutral-400 text-xs font-light leading-relaxed">On passe au développement et à l'intégration de votre projet. On s'assure que le site soit bien codé, stable, rapide et parfaitement lisible pour tous vos clients locaux. Vous repartez avec une vitrine en ligne solide et prête à l'emploi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tarifs" class="py-32 px-6 max-w-6xl mx-auto relative z-10 border-t border-white/5">
+        <div class="text-center mb-20" data-aos="fade-up">
+            <span class="bg-blue-600/10 text-blue-400 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest border border-blue-500/10">Tarifs de Lancement • Remise de 25% incluse</span>
+            <h2 class="text-4xl md:text-5xl font-bold uppercase tracking-tighter mt-6">Des offres adaptées à votre budget.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-glass p-8 rounded-[2.5rem] flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+                <div>
+                    <h3 class="text-lg font-bold mb-2 uppercase text-neutral-300">Formule Starter</h3>
+                    <div class="flex items-baseline gap-2 mb-6">
+                        <span class="text-3xl font-bold text-white">150€</span>
+                        <span class="text-neutral-500 line-through text-xs">200€</span>
+                    </div>
+                    <ul class="text-xs text-neutral-400 space-y-3 border-t border-white/5 pt-4">
+                        <li>✓ Architecture sur une seule page propre</li>
+                        <li>✓ Intégration de vos horaires et coordonnées</li>
+                        <li>✓ Affichage de votre menu ou grille de base</li>
+                        <li>✓ Site fluide sur mobiles et tablettes</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="block w-full py-3 text-center border border-white/10 rounded-xl hover:bg-white hover:text-black transition uppercase text-[10px] font-bold tracking-widest mt-6">Choisir</a>
+            </div>
+
+            <div class="bg-blue-600/90 p-8 rounded-[2.5rem] shadow-2xl shadow-blue-600/10 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+                <div>
+                    <h3 class="text-lg font-bold mb-2 uppercase text-white">Formule Business</h3>
+                    <div class="flex items-baseline gap-2 mb-6">
+                        <span class="text-3xl font-bold text-white">375€</span>
+                        <span class="text-blue-200 line-through text-xs">500€</span>
+                    </div>
+                    <ul class="text-xs text-blue-100 space-y-3 border-t border-blue-500/30 pt-4">
+                        <li>✓ Site Vitrine complet (jusqu'à 5 pages distinctes)</li>
+                        <li>✓ Mise en valeur personnalisée de votre vitrine</li>
+                        <li>✓ Formulaire de contact direct par mail</li>
+                        <li>✓ Liens vers vos réseaux et vos fiches de réservation</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="block w-full py-3 text-center bg-black text-white rounded-xl hover:opacity-90 transition uppercase text-[10px] font-bold tracking-widest mt-6">Choisir</a>
+            </div>
+
+            <div class="bg-glass p-8 rounded-[2.5rem] flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300">
+                <div>
+                    <h3 class="text-lg font-bold mb-2 uppercase text-neutral-300">Formule Ultimate</h3>
+                    <div class="flex items-baseline gap-2 mb-6">
+                        <span class="text-3xl font-bold text-white">900€</span>
+                        <span class="text-neutral-500 line-through text-xs">1200€</span>
+                    </div>
+                    <ul class="text-xs text-neutral-400 space-y-3 border-t border-white/5 pt-4">
+                        <li>✓ Architecture sur-mesure complète</li>
+                        <li>✓ Intégration de modules spécifiques</li>
+                        <li>✓ Galeries photos interactives soignées</li>
+                        <li>✓ Travail de fond pour votre référencement Google</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="block w-full py-3 text-center border border-white/10 rounded-xl hover:bg-white hover:text-black transition uppercase text-[10px] font-bold tracking-widest mt-6">Choisir</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6 border-t border-white/5 relative z-10 overflow-hidden">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-5xl font-bold uppercase tracking-tighter leading-none mb-6 italic">Parlons de<br>Votre commerce.</h2>
+                <div class="space-y-6 text-sm">
+                    <p class="text-neutral-400 leading-relaxed font-light">Envoyez-nous un petit mot décrivant votre activité. Nous regarderons ensemble ce qu'il est possible de mettre en place pour valoriser votre établissement.</p>
+                    <div class="space-y-4">
+                        <div class="bg-white/5 p-5 rounded-2xl border border-white/5">
+                            <p class="text-[10px] font-bold uppercase text-blue-500 tracking-wider">Ligne directe (Téléphone / WhatsApp)</p>
+                            <p class="text-xl font-bold mt-1 text-white">079 107 34 56</p>
+                            <p class="text-[11px] text-amber-400 mt-2 font-medium">⚠️ Ligne ouverte uniquement de 16h30 à 18h00</p>
+                        </div>
+                        <div class="bg-white/5 p-5 rounded-2xl border border-white/5">
+                            <p class="text-[10px] font-bold uppercase text-blue-500 tracking-wider">Adresse mail</p>
+                            <p class="text-sm font-bold mt-1 text-white">webexa.studio@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-glass p-8 rounded-[2rem]" data-aos="fade-left">
+                <form action="https://formsubmit.co/webexa.studio@gmail.com" method="POST" class="space-y-5">
+                    <input type="hidden" name="_subject" value="Nouveau Projet Commerce - WEBEXA">
+                    <input type="text" name="_honey" style="display:none">
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-2">Votre commerce / Nom</label>
+                        <input type="text" name="name" placeholder="Ex: Boucherie Sanzot / Marie Coiffure" required class="w-full bg-white/5 border border-white/10 py-3 px-4 rounded-xl focus:outline-none focus:border-blue-500 transition text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-2">Adresse email de contact</label>
+                        <input type="email" name="email" placeholder="Ex: contact@moncommerce.com" required class="w-full bg-white/5 border border-white/10 py-3 px-4 rounded-xl focus:outline-none focus:border-blue-500 transition text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-2">Quel type de site souhaitez-vous ?</label>
+                        <textarea name="message" placeholder="Dites-nous en quelques lignes ce que vous vendez ou proposez..." required class="w-full bg-white/5 border border-white/10 py-3 px-4 rounded-xl focus:outline-none focus:border-blue-500 transition h-24 resize-none text-sm text-white"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-blue-700 hover:scale-[1.01] transition-all cobalt-glow cursor-pointer">Nous envoyer la demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center opacity-30 text-[9px] uppercase tracking-widest font-bold border-t border-white/5 relative z-10">
+        Webexa Cobalt Edition &copy; 2026 • Swiss Design Excellence
+    </footer>
+
+    <script>
+        AOS.init({ duration: 1000, once: true, easing: 'ease-out' });
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        const numberOfParticles = 35; // Légèrement réduit pour maximiser le minimalisme pur
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.0 + 0.4;
+                this.speedX = Math.random() * 0.2 - 0.1;
+                this.speedY = Math.random() * 0.2 - 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(59, 130, 246, 0.15)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width / 9) * (canvas.height / 9)) {
+                        opacityValue = 1 - (distance / 14000);
+                        ctx.strokeStyle = `rgba(37, 99, 235, ${opacityValue * 0.04})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
